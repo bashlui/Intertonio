@@ -13,17 +13,22 @@ Run:  uv run uvicorn main:app --port 8000 --reload
 Docs: http://localhost:8000/docs
 """
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Employee Aggregator Proxy")
 
-# Open CORS for local frontend dev — not part of the exercise, leave as-is.
+_allowed_origins = os.environ.get(
+    "CORS_ALLOWED_ORIGINS", "http://localhost:3000"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_allowed_origins,
+    allow_methods=["GET"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 
