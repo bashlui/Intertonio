@@ -3,6 +3,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import appCss from '../styles.css?url'
+import { DefaultErrorComponent } from '../components/ErrorBoundary'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -25,6 +26,7 @@ export const Route = createRootRoute({
       },
     ],
   }),
+  errorComponent: DefaultErrorComponent,
   shellComponent: RootDocument,
 })
 
